@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<!--
+    TestNG Suite Configuration for Selenium Automation Framework
+
+    Features:
+    - Parallel execution support
+    - Test grouping and categorization
+    - Listener integration for reporting
+    - Retry mechanism for failed tests
+    - Test prioritization
+
+    Usage:
+    mvn clean test -DsuiteXmlFile=testng.xml
+-->
+
+<suite name="Selenium Automation Test Suite" verbose="1" parallel="tests" thread-count="3">
+
+    <!-- Suite-level parameters -->
+    <parameter name="browser" value="chrome"/>
+    <parameter name="environment" value="QA"/>
+
+    <!-- Listeners for reporting and test execution -->
+    <listeners>
+        <!-- Add custom listeners here -->
+        <!-- <listener class-name="listeners.TestListener"/> -->
+        <!-- <listener class-name="listeners.RetryListener"/> -->
+    </listeners>
+
+    <!-- Smoke Test Suite - Critical path tests -->
+    <test name="Smoke Tests" preserve-order="true">
+        <groups>
+            <run>
+                <include name="smoke"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="tests.LoginTest">
+                <methods>
+                    <include name="testValidLogin"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <!-- Login Tests -->
+    <test name="Login Tests" preserve-order="true">
+        <groups>
+            <run>
+                <include name="login"/>
+                <include name="authentication"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="tests.LoginTest"/>
+        </classes>
+    </test>
+
+    <!-- Dashboard Tests -->
+    <test name="Dashboard Tests" preserve-order="true">
+        <groups>
+            <run>
+                <include name="dashboard"/>
+            </run>
+        </groups>
+        <classes>
+            <!-- <class name="tests.DashboardTest"/> -->
+        </classes>
+    </test>
+
+    <!-- Regression Test Suite - All tests -->
+    <test name="Regression Tests" preserve-order="false">
+        <groups>
+            <run>
+                <include name="regression"/>
+            </run>
+        </groups>
+        <packages>
+            <package name="tests.*"/>
+        </packages>
+    </test>
+
+</suite>
