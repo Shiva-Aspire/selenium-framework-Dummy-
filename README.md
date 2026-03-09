@@ -7,7 +7,7 @@ selenium-automation-framework/
 │   ├── main/
 │   │   └── java/
 │   │       ├── pages/
-│   │       │   ├── BasePage.java
+│   │       │   ├── BasePage.java 
 │   │       │   ├── LoginPage.java
 │   │       │   ├── HomePage.java
 │   │       │   └── DashboardPage.java
